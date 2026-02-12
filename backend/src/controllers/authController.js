@@ -1,0 +1,60 @@
+const { User } = require("../models");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const { createToken } = require("../utils/token");
+
+exports.register = async (req, res) => {
+  const { email, password, name, city } = req.body;
+  if (!email || !password || !name || !city) {
+    return res.status(400).json({ error: "Все поля обязательны" });
+  }
+  const existingUser = await User.findOne({ where: { email } });
+  if (existingUser) {
+    return res
+      .status(400)
+      .json({ error: "Пользователь с таким email уже существует" });
+  }
+  const newUser = await User.create({ email, password, name, city });
+  const token = createToken(newUser.id);
+
+  res.status(201).json({
+    message: "Регистрация успешна",
+    user: {
+      id: newUser.id,
+      email: newUser.email,
+      name: newUser.name,
+      city: newUser.city,
+    },
+    token,
+  });
+};
+
+exports.login = async (req, res) => {
+  const { email, password } = req.body;
+  const user = await User.findOne({ where: { email } });
+  if (!user) {
+    return res.status(400).json({ error: "Пользователь не найден" });
+  }
+
+  const isPasswordValid = await user.checkPassword(password);
+  if (!isPasswordValid) {
+    return res.status(400).json({ error: "Неверный пароль" });
+  }
+
+  const token = createToken(user.id);
+
+  res.json({
+    message: "Вход успешен",
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      city: user.city,
+    },
+    token,
+  });
+};
+
+exports.logout = (req, res) => {
+  res.json({ message: "Выход выполнен" });
+};
