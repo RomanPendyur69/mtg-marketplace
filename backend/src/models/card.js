@@ -1,5 +1,7 @@
+const { Model } = require("sequelize");
+
 module.exports = (sequelize, DataTypes) => {
-  class Card extends sequelize.Model {
+  class Card extends Model {
     static associate(models) {
       Card.belongsTo(models.User, {
         foreignKey: "userId",

@@ -1,9 +1,9 @@
 const { Card, User } = require("../models");
-const { upload } = require("../config/upload");
+const { Op } = require("sequelize");
 
 exports.createCard = async (req, res) => {
   const { name, condition, price, city } = req.body;
-  const { userId } = req.user;
+  const userId = req.user.userId;
 
   if (!req.file) {
     return res.status(400).json({ error: "Изображение обязательно" });
@@ -23,6 +23,7 @@ exports.createCard = async (req, res) => {
 
 exports.getCards = async (req, res) => {
   const { name, city } = req.query;
+
   const where = {};
   if (name) where.name = { [Op.iLike]: `%${name}%` };
   if (city) where.city = city;

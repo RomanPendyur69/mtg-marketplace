@@ -6,6 +6,7 @@ require("dotenv").config({ path: "./db/.env" });
 const authRouter = require("./routes/authRouter");
 const cardRouter = require("./routes/cardRouter");
 const orderRouter = require("./routes/orderRouter");
+const { authenticate } = require("./middlewares/authMiddleware");
 const app = express();
 
 app.use(morgan("dev"));

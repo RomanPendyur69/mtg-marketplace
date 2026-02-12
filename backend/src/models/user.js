@@ -1,7 +1,8 @@
 const bcrypt = require("bcrypt");
+const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
-  class User extends sequelize.Model {
+  class User extends Model {
     static associate(models) {
       User.hasMany(models.Card, {
         foreignKey: "userId",

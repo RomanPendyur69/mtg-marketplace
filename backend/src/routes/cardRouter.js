@@ -4,7 +4,8 @@ const {
   getCards,
   deleteCard,
 } = require("../controllers/cardController");
-const { upload } = require("../config/upload");
+const upload = require("../config/upload");
+
 const router = express.Router();
 
 router.post("/", upload.single("image"), createCard);
