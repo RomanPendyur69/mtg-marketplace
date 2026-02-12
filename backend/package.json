@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "db:migrate": "sequelize-cli db:migrate",
-    "db:seed": "sequelize-cli db:seed:all"
+    "db:migrate": "cd db && sequelize-cli db:migrate",
+    "db:seed": "cd db && sequelize-cli db:seed:all"
   },
   "keywords": [],
   "author": "",
