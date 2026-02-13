@@ -21,6 +21,12 @@ module.exports = (sequelize, DataTypes) => {
         as: "sellerOrders",
         onDelete: "cascade",
       });
+
+      User.hasMany(models.Cart, {
+        foreignKey: "userId",
+        as: "cartItems",
+        onDelete: "cascade",
+      });
     }
   }
 

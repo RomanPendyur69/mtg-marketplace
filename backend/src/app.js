@@ -6,6 +6,7 @@ require("dotenv").config({ path: "./db/.env" });
 const authRouter = require("./routes/authRouter");
 const cardRouter = require("./routes/cardRouter");
 const orderRouter = require("./routes/orderRouter");
+const cartRouter = require("./routes/cartRouter");
 const app = express();
 
 app.use(morgan("dev"));
@@ -17,6 +18,7 @@ app.use("/uploads", express.static("uploads"));
 app.use("/api/auth", authRouter);
 app.use("/api/cards", cardRouter);
 app.use("/api/orders", orderRouter);
+app.use("/api/cart", cartRouter);
 
 app.use("/api/health", (req, res) => {
   res.json({ status: "OK", message: "Backend is running" });

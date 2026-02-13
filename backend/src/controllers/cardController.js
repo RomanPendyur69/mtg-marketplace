@@ -25,8 +25,12 @@ exports.getCards = async (req, res) => {
   const { name, city } = req.query;
 
   const where = {};
-  if (name) where.name = { [Op.iLike]: `%${name}%` };
-  if (city) where.city = city;
+  if (name) {
+    where.name = { [Op.iLike]: `%${name}%` };
+  }
+  if (city) {
+    where.city = city;
+  }
 
   const cards = await Card.findAll({
     where,
@@ -44,6 +48,7 @@ exports.getCards = async (req, res) => {
 
 exports.deleteCard = async (req, res) => {
   const { id } = req.params;
+
   const card = await Card.findByPk(id);
 
   if (!card) {

@@ -36,3 +36,8 @@ uploads/*.*
 # Build
 dist/
 build/
+
+# Загрузки (изображения карточек)
+uploads/*
+!uploads/.gitkeep
+!uploads/cards/.gitkeep
