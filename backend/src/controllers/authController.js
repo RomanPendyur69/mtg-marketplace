@@ -77,3 +77,21 @@ exports.login = async (req, res) => {
 exports.logout = (req, res) => {
   res.json({ message: "Выход выполнен" });
 };
+
+exports.getProfile = async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const user = await User.findByPk(userId, {
+      attributes: ["id", "email", "name", "city"],
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: "Пользователь не найден" });
+    }
+
+    res.json(user);
+  } catch (error) {
+    console.error("Ошибка получения профиля:", error);
+    res.status(500).json({ error: "Ошибка получения профиля" });
+  }
+};

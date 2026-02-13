@@ -1,68 +1,186 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
+/* ===== СБРОС ===== */
+* {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* ===== ПЕРЕМЕННЫЕ ===== */
+:root {
+  --black: #000000;
+  --black-light: #111111;
+  --gray-dark: #222222;
+  --gray: #333333;
+  --gray-light: #444444;
+  --gray-lighter: #666666;
+  --white: #ffffff;
+  --white-dark: #eeeeee;
+  
+  --accent: #ffffff;
+  --accent-hover: #cccccc;
+  
+  --bg-primary: var(--black);
+  --bg-secondary: var(--black-light);
+  --bg-card: var(--gray-dark);
+  
+  --text-primary: var(--white);
+  --text-secondary: var(--gray-lighter);
+  --text-muted: #888888;
+  
+  --border-color: var(--gray);
+  --border-light: var(--gray-light);
+  
+  --shadow-sm: 0 2px 8px rgba(255,255,255,0.05);
+  --shadow-md: 0 4px 12px rgba(255,255,255,0.08);
+  --shadow-lg: 0 8px 24px rgba(255,255,255,0.1);
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+/* ===== БАЗА ===== */
+body {
+  font-family: var(--font-main);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  line-height: 1.6;
+}
+
+/* ===== КОНТЕЙНЕРЫ ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== ЗАГРУЗКА ===== */
+.loading {
+  text-align: center;
+  padding: 60px;
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+/* ===== ОШИБКИ ===== */
+.error-message {
+  background-color: #331111;
+  color: #ff6666;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin: 20px 0;
+  border: 1px solid #662222;
+}
+
+/* ===== КНОПКИ ===== */
+.btn-primary,
+button[type="submit"],
+.product-button,
+.checkout-button,
+.logout-button {
+  background-color: var(--white);
+  color: var(--black);
+  border: 1px solid var(--white);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.btn-primary:hover,
+button[type="submit"]:hover,
+.product-button:hover,
+.checkout-button:hover,
+.logout-button:hover {
+  background-color: transparent;
+  color: var(--white);
+}
+
+/* Специально для кнопки выхода */
+.logout-button {
+  background-color: transparent;
+  color: var(--white);
+  border-color: var(--gray-light);
+}
+
+.logout-button:hover {
+  background-color: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+
+/* ===== ССЫЛКИ ===== */
+a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--white);
+}
+
+/* ===== СЕТКА ДЛЯ КАРТОЧЕК ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 40px 0;
+}
+
+/* ===== ФИЛЬТРЫ ===== */
+.filters {
+  display: flex;
+  gap: 16px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.search-input,
+.filter-select {
+  background-color: var(--gray-dark);
+  color: var(--text-primary);
+  border: 1px solid var(--gray);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: var(--white);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.filter-select option {
+  background-color: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+/* ===== СКРОЛЛБАР ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-light);
 }

@@ -1,0 +1,231 @@
+.profile-container {
+  background-color: var(--black);
+  min-height: calc(100vh - 200px);
+  padding: 40px 0;
+}
+
+.profile-container h1 {
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Табы */
+.profile-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px auto 40px;
+  border-bottom: 1px solid var(--gray);
+  padding-bottom: 10px;
+  max-width: 600px;
+}
+
+.tab {
+  padding: 12px 24px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tab:hover {
+  color: var(--white);
+}
+
+.tab.active {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--white);
+}
+
+/* Профиль */
+.profile-info {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--gray-dark);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gray);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.info-label {
+  width: 100px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.info-value {
+  color: var(--white);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+/* Заказы */
+.profile-orders {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  background-color: var(--gray-dark);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: all 0.2s;
+}
+
+.order-card:hover {
+  border-color: var(--gray-light);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--gray);
+}
+
+.order-id {
+  font-weight: 500;
+  color: var(--white);
+}
+
+.order-date {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.order-items {
+  margin: 15px 0;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 8px 0;
+  color: var(--text-secondary);
+}
+
+.item-name {
+  color: var(--text-secondary);
+}
+
+.item-price {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.order-total {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--gray);
+  text-align: right;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* Пустые состояния */
+.no-orders {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-muted);
+  background-color: var(--gray-dark);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-lg);
+  font-size: 16px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .profile-container h1 {
+    font-size: 28px;
+  }
+
+  .profile-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: none;
+    padding: 0 20px;
+  }
+
+  .tab {
+    border: 1px solid var(--gray);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .tab.active::after {
+    display: none;
+  }
+
+  .tab.active {
+    background-color: var(--gray);
+    color: var(--white);
+  }
+
+  .profile-info,
+  .profile-orders {
+    margin: 0 20px;
+  }
+
+  .info-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .info-label {
+    width: auto;
+  }
+
+  .order-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-item {
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+  }
+}
