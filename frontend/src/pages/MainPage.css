@@ -1,0 +1,100 @@
+.main-container {
+  background-color: var(--black);
+  min-height: calc(100vh - 200px); /* с учетом хедера и футера */
+}
+
+.main-box {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Заголовочный блок */
+.up-decript-block {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.up-decript-block h1 {
+  font-size: 42px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  color: var(--white);
+}
+
+.up-decript-block .subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Hero изображение */
+#mock-photo {
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  display: block;
+  margin: 40px auto;
+  border-radius: var(--radius-lg);
+  filter: grayscale(100%); /* черно-белый эффект */
+  border: 1px solid var(--gray);
+}
+
+/* Описание */
+.down-decript-block {
+  text-align: center;
+  max-width: 800px;
+  margin: 60px auto;
+}
+
+.down-decript-block h3 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.down-decript-block p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* Сетка карточек */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 40px 0;
+  padding: 20px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .up-decript-block h1 {
+    font-size: 32px;
+  }
+
+  .up-decript-block .subtitle {
+    font-size: 16px;
+    padding: 0 20px;
+  }
+
+  .down-decript-block h3 {
+    font-size: 20px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

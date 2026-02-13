@@ -1,12 +1,7 @@
-import "./App.css";
+import AppRouter from "./routes/AppRouter";
 
 function App() {
-
-  return (
-    <>
-      <div>Начало</div>
-    </>
-  );
+  return <AppRouter />;
 }
 
 export default App;

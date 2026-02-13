@@ -1,6 +1,7 @@
 import React from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import "./Register.css";
 
 export default function Register() {
   const [login, setLogin] = useState("");
@@ -23,7 +24,8 @@ export default function Register() {
 
   // Ручка валидации данных регистрации
   const handlerRegister = async () => {
-    setError();
+    setError("");
+
     if (login.trim() === "") {
       setError("Логин не может быть пустым");
       return;
@@ -45,10 +47,11 @@ export default function Register() {
       setError("Введите название города");
       return;
     }
+
     const formattedCity = formatCity(city);
-    // Отправляем данные в БД
+
     try {
-      const response = await fetch("http://localhost:3000/api/auth/register", {
+      const response = await fetch("http://localhost:3000/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -60,8 +63,11 @@ export default function Register() {
           city: formattedCity,
         }),
       });
+
       if (response.ok) {
-        navigate("/main");
+        const data = await response.json();
+        localStorage.setItem("token", data.token);
+        navigate("/");
       } else {
         const errorData = await response.json();
         setError(errorData.message || "Ошибка регистрации");
@@ -71,9 +77,11 @@ export default function Register() {
       setError("Не удалось связаться с сервером");
     }
   };
+
   return (
-    <div className="register-container">
+    <div className="register-component">
       <h2>Регистрация</h2>
+
       {error && <div className="error-message">{error}</div>}
 
       <form
@@ -82,7 +90,6 @@ export default function Register() {
           handlerRegister();
         }}
       >
-        {/* 1. Логин */}
         <input
           type="text"
           placeholder="Логин"
@@ -90,15 +97,13 @@ export default function Register() {
           onChange={(e) => setLogin(e.target.value)}
         />
 
-        {/* 2. Пароль */}
         <input
           type="password"
           placeholder="Пароль"
-          value={pass}
-          onChange={(e) => setPass(e.target.value)}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
 
-        {/* 3. Email */}
         <input
           type="email"
           placeholder="Email"
@@ -106,7 +111,6 @@ export default function Register() {
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        {/* 4. Город — ТВОЙ НОВЫЙ ПОЛЕ */}
         <input
           type="text"
           placeholder="Город"
@@ -114,9 +118,12 @@ export default function Register() {
           onChange={(e) => setCity(e.target.value)}
         />
 
-        {/* 5. Кнопка сабмита */}
         <button type="submit">Зарегистрироваться</button>
       </form>
+
+      <p className="login-link">
+        Уже есть аккаунт? <Link to="/login">Войти</Link>
+      </p>
     </div>
   );
 }

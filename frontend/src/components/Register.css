@@ -1,0 +1,124 @@
+.register-component {
+  max-width: 450px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 220px); /* ← меняем auto на это */
+}
+
+.register-component h2 {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  text-align: center;
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.register-component form {
+  background-color: var(--gray-dark);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: var(--shadow-lg); /* добавляем тень как на логине */
+}
+
+.register-component input {
+  background-color: var(--black-light);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  color: var(--white);
+  font-size: 16px;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.register-component input:focus {
+  outline: none;
+  border-color: var(--white);
+  background-color: var(--gray-dark);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1); /* добавляем свечение при фокусе */
+}
+
+.register-component input::placeholder {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.register-component button[type="submit"] {
+  background-color: var(--white);
+  color: var(--black);
+  border: 1px solid var(--white);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.register-component button[type="submit"]:hover {
+  background-color: transparent;
+  color: var(--white);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2); /* свечение при наведении */
+}
+
+.register-component .error-message {
+  background-color: #331111;
+  color: #ff6666;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  border: 1px solid #662222;
+  text-align: center;
+  font-size: 14px;
+  width: 100%;
+}
+
+.register-component .login-link {
+  text-align: center;
+  margin-top: 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+  width: 100%;
+}
+
+.register-component .login-link a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 6px;
+  transition: color 0.2s;
+}
+
+.register-component .login-link a:hover {
+  color: var(--text-muted);
+}
+
+/* Адаптив */
+@media (max-width: 480px) {
+  .register-component h2 {
+    font-size: 28px;
+  }
+  
+  .register-component form {
+    padding: 24px;
+  }
+  
+  .register-component input {
+    padding: 12px 16px;
+  }
+}

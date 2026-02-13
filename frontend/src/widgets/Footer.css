@@ -1,0 +1,46 @@
+footer {
+  background-color: var(--black);
+  border-top: 1px solid var(--gray);
+  padding: 30px 0;
+  margin-top: 60px;
+}
+
+footer p {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+/* Ховер эффект (опционально) */
+footer:hover p {
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  footer {
+    padding: 25px 0;
+    margin-top: 40px;
+  }
+  
+  footer p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 20px 0;
+    margin-top: 30px;
+  }
+  
+  footer p {
+    font-size: 12px;
+    padding: 0 15px;
+  }
+}
